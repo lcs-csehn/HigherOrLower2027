@@ -8,20 +8,31 @@
 import SwiftUI
 
 struct TopBarView: View {
-
+    
     // MARK: - Computed properties
-
+    
     var body: some View {
         VStack {
-
-            // Build the screen here.
-            Text("Challenge 5")
-
+            
+            // Builds the words: Higher or Lower and Score value
+            HStack{
+                Text("Higher or Lower")
+                    .font(.title2)
+                Spacer()
+                Text("Score:0")
+                    .font(.title2)
+            }
+            
+            Spacer ()
+            
+            Button("New Game"){
+            }
         }
+        .padding()
         .frame(width: 400, height: 300)
     }
+    
 }
-
 #Preview {
     TopBarView()
 }
