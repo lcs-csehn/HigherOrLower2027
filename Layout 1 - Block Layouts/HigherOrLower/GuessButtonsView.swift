@@ -8,19 +8,32 @@
 import SwiftUI
 
 struct GuessButtonsView: View {
-
+    
     // MARK: - Computed properties
-
+    
     var body: some View {
         VStack {
-
-            // Build the screen here.
-            Text("Challenge 3")
-
+            
+            Text("Will the next card be higher or lower?")
+            
+            //Two buttons, side by side.
+            HStack {
+                Button("Higher") {
+                    //Nothing happens yet
+                }
+                .buttonStyle(.borderedProminent)
+                
+                Button("Lower"){
+                    //Nothing happens yet
+                }
+                .buttonStyle(.borderedProminent)
+                
+            }
+            
         }
         .frame(width: 400, height: 300)
+        }
     }
-}
 
 #Preview {
     GuessButtonsView()
