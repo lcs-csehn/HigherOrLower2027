@@ -8,20 +8,26 @@
 import SwiftUI
 
 struct CardFaceView: View {
-
+    
     // MARK: - Computed properties
-
+    
     var body: some View {
         VStack {
-
-            // Build the screen here.
-            Text("Challenge 2")
-
+            
+            Text("Higher or Lower")
+                .font(.largeTitle)
+            
+            Text("A card game for one player")
+            
         }
         .frame(width: 400, height: 300)
     }
+    
+    
+  
+    
 }
 
-#Preview {
+#Preview{
     CardFaceView()
 }
