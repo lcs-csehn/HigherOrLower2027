@@ -14,19 +14,23 @@ struct CardFaceView: View {
     var body: some View {
         VStack {
             
-            Text("Higher or Lower")
-                .font(.largeTitle)
+            Text("7")
+                .font(.system(size:80))
+                .foregroundStyle(Color.black)
+                .frame(width: 120, height: 180)
+                .background(Color.white)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
             
-            Text("A card game for one player")
+            Text("The card showing now")
             
         }
         .frame(width: 400, height: 300)
+        }
     }
     
     
   
     
-}
 
 #Preview{
     CardFaceView()
