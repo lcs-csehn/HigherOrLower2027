@@ -69,7 +69,34 @@ struct HigherOrLowerView: View {
         .padding()
         .frame(width: 420, height: 480)
     }
+    
+    //  MARK: - Functions
+    
+
+    // Runs when the player clicks Higher.
+    func guessHigher() {
+        let nextCard: Int = game.cards[game.position + 1]
+        // Add one to the score if the guess was right.
+        if nextCard > game.cards[game.position] {
+            game.score += 1
+        }
+     
+        game.position += 1
+    }
+     
+    // Runs when the player clicks Lower.
+    func guessLower() {
+        let nextCard: Int = game.cards[game.position + 1]
+        if nextCard > game.cards[game.position] {
+            game.score += 1
+            // Add one to the score if the guess was right.
+            
+            game.position += 1
+        }
+    }
 }
+
+
 
 #Preview {
     HigherOrLowerView()
