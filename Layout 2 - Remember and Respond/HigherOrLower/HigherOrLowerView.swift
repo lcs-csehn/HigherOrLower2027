@@ -54,14 +54,14 @@ struct HigherOrLowerView: View {
             HStack {
                 Button("Higher") {
                     // Nothing happens yet.
-                    game.position += 1
+                    guessHigher()
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(!game.hasNextCard)
 
                 Button("Lower") {
                     // Nothing happens yet.
-                    game.position += 1
+                    guessLower()
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(!game.hasNextCard)
@@ -81,9 +81,15 @@ struct HigherOrLowerView: View {
         // Add one to the score if the guess was right.
         if nextCard > game.cards[game.position] {
             game.score += 1
+            game.message = "Right! The next card is \(nextCard)."
+        } else {
+            game.message = "Wrong. The next Card is \(nextCard)."
         }
      
         game.position += 1
+        if !game.hasNextCard {
+            game.message = "Game over. Your score is \(game.score)."
+        }
     }
      
     // Runs when the player clicks Lower.
