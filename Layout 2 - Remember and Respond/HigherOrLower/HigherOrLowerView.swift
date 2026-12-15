@@ -57,12 +57,14 @@ struct HigherOrLowerView: View {
                     game.position += 1
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(!game.hasNextCard)
 
                 Button("Lower") {
                     // Nothing happens yet.
                     game.position += 1
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(!game.hasNextCard)
             }
 
         }
