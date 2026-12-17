@@ -32,6 +32,10 @@ struct HigherOrLowerView: View {
         return "Higher cards in this deck: \(higher)"
     }
     
+    let deckOne: [Int] = [7, 3, 10, 1, 8, 12, 5, 9, 2, 11]
+    let deckTwo: [Int] = [4, 9, 6, 13, 12, 8, 11, 5, 1, 10]
+    let deckThree: [Int] = [10, 6, 2, 12, 7, 3, 9, 13, 4, 8]
+    
     // A hint: how many cards in the deck are lower
     // than the current card
     var lowerHint: String {
@@ -89,12 +93,23 @@ struct HigherOrLowerView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(!game.hasNextCard)
+                
+                // Starts again with one of the three decks.
+                Button("New Game") {
+                    startNewGame()
+                }
+                  
+            
             }
+            
+            
 
         }
         .padding()
         .frame(width: 420, height: 480)
     }
+    
+  
 
     // MARK: - Functions
 
@@ -127,8 +142,32 @@ struct HigherOrLowerView: View {
             game.message = "Game over. Your score is \(game.score)."
         }
     }
+    
+    //Runs when the player clicks New Game.
+    // Chooses one of the three decks at random, and starts a new game with it
+    func startNewGame() {
+        let deckNumber: Int = Int.random(in: 1...3)
+        var newCards: [Int] = deckOne
+        // Use deckTwo when deckNumber is 2, and deckThree when it is 3.
+        if deckNumber == 2 {
+            newCards = deckTwo
+        } else if deckNumber == 3 {
+            newCards = deckThree
+            
+            game = Game(
+                cards: newCards,
+                position: 0,
+                score: 0,
+                message: "Will the next card be higher or lower?"
+            )
+        }
+        
+        
+        #Preview {
+            HigherOrLowerView()
+        }
+    }
 }
 
-#Preview {
-    HigherOrLowerView()
-}
+    
+
